@@ -6,8 +6,10 @@ import (
 
 	"github.com/dombalaz/advent-of-go/y2016"
 	"github.com/dombalaz/advent-of-go/y2016/day10"
+	"github.com/dombalaz/advent-of-go/y2025/day01"
 )
 
+type Year int
 type Day int
 
 type ProblemSolver interface {
@@ -15,31 +17,41 @@ type ProblemSolver interface {
 	SolveP2(ctx context.Context, r io.Reader) (string, error)
 }
 
-func NewProblemSolver(day Day) ProblemSolver {
-	switch day {
-	case Day01:
-		return &y2016.Solver01{}
-	case Day02:
-		return &y2016.Solver02{}
-	case Day03:
-		return &y2016.Solver03{}
-	case Day04:
-		return &y2016.Solver04{}
-	case Day05:
-		return &y2016.Solver05{}
-	case Day06:
-		return &y2016.Solver06{}
-	case Day07:
-		return &y2016.Solver07{}
-	case Day08:
-		return &y2016.Solver08{}
-	case Day09:
-		return &y2016.Solver09{}
-	case Day10:
-		return &day10.Solver{}
+func NewProblemSolver(year Year, day Day) ProblemSolver {
+	switch year {
+	case Year16:
+		switch day {
+		case Day01:
+			return &y2016.Solver01{}
+		case Day02:
+			return &y2016.Solver02{}
+		case Day03:
+			return &y2016.Solver03{}
+		case Day04:
+			return &y2016.Solver04{}
+		case Day05:
+			return &y2016.Solver05{}
+		case Day06:
+			return &y2016.Solver06{}
+		case Day07:
+			return &y2016.Solver07{}
+		case Day08:
+			return &y2016.Solver08{}
+		case Day09:
+			return &y2016.Solver09{}
+		case Day10:
+			return &day10.Solver{}
+		}
+	case Year25:
+		return &day01.Solver{}
 	}
 	return nil
 }
+
+const (
+	Year16 = 16
+	Year25 = 25
+)
 
 const (
 	Day01 = iota + 1

@@ -11,12 +11,13 @@ import (
 )
 
 func main() {
-	if len(os.Args) != 3 {
+	if len(os.Args) != 4 {
 		fmt.Println("invalid number of arguments")
 		os.Exit(1)
 	}
-	day, _ := strconv.Atoi(os.Args[1])
-	filename := os.Args[2]
+	year, _ := strconv.Atoi(os.Args[1])
+	day, _ := strconv.Atoi(os.Args[2])
+	filename := os.Args[3]
 	bytes, err := os.ReadFile(filename)
 	if err != nil {
 		fmt.Printf("failed to read from file: %v", err)
@@ -25,7 +26,7 @@ func main() {
 
 	s := strings.TrimSpace(string(bytes))
 
-	solver := core.NewProblemSolver(core.Day(day))
+	solver := core.NewProblemSolver(core.Year(year), core.Day(day))
 	if solver == nil {
 		fmt.Printf("failed to create a solver for day: %v", day)
 		os.Exit(1)

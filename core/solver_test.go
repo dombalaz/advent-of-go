@@ -7,7 +7,7 @@ import (
 )
 
 func TestInvalidDay(t *testing.T) {
-	solver := core.NewProblemSolver(0)
+	solver := core.NewProblemSolver(0, 0)
 	if solver != nil {
 		t.Errorf("y2016.CreateSolver(0) = %v, want nil", solver)
 	}
@@ -16,7 +16,7 @@ func TestInvalidDay(t *testing.T) {
 func TestNewProblemSolver(t *testing.T) {
 	implementedDays := 8
 	for i := 1; i <= implementedDays; i++ {
-		solver := core.NewProblemSolver(core.Day(i))
+		solver := core.NewProblemSolver(core.Year16, core.Day(i))
 		if solver == nil {
 			t.Errorf("y2016.CreateSolver(0) = nil, want object")
 		}
