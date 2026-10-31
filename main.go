@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/dombalaz/advent-of-go/core"
+	"github.com/dombalaz/advent-of-go/y2015"
 )
 
 func main() {
@@ -26,24 +27,35 @@ func main() {
 
 	s := strings.TrimSpace(string(bytes))
 
-	solver := core.NewProblemSolver(core.Year(year), core.Day(day))
-	if solver == nil {
-		fmt.Printf("failed to create a solver for day: %v", day)
-		os.Exit(1)
+	var r1, r2 string
+
+	if year == core.Year15 {
+		i1, i2 := y2015.SolveD01(strings.NewReader(s))
+		r1 = strconv.FormatInt(int64(i1), 10)
+		r2 = strconv.FormatInt(int64(i2), 10)
+	} else {
+		solver := core.NewProblemSolver(core.Year(year), core.Day(day))
+		if solver == nil {
+			fmt.Printf("failed to create a solver for day: %v", day)
+			os.Exit(1)
+		}
+
+		ctx := context.Background()
+
+		var err error
+
+		r1, err = solver.SolveP1(ctx, strings.NewReader(s))
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		r2, err = solver.SolveP2(ctx, strings.NewReader(s))
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
 	}
 
-	ctx := context.Background()
-
-	r1, err := solver.SolveP1(ctx, strings.NewReader(s))
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-	r2, err := solver.SolveP2(ctx, strings.NewReader(s))
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
 	fmt.Println("========== p1 ==========")
 	fmt.Println(r1)
 	fmt.Println("========== p2 ==========")
