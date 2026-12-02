@@ -12,7 +12,7 @@ tasks:
     deps: [createbuild]
     cmds:
       - go vet ./...
-      - go build -o build/ ./main.go
+      - go build -o build/ .
   test:
     cmds:
       - go test ./...

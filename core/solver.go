@@ -52,6 +52,7 @@ const (
 	Year15 = 15
 	Year16 = 16
 	Year25 = 25
+	Year26 = 26
 )
 
 const (

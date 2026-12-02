@@ -29,7 +29,21 @@ func main() {
 
 	var r1, r2 string
 
-	if year == core.Year15 {
+	if sol, ok := solutions[year][day]; ok {
+		var err error
+		r1, err = sol.P1(s)
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		if sol.P2 != nil {
+			r2, err = sol.P2(s)
+			if err != nil {
+				fmt.Println(err)
+				os.Exit(1)
+			}
+		}
+	} else if year == core.Year15 {
 		i1, i2 := y2015.SolveD01(strings.NewReader(s))
 		r1 = strconv.FormatInt(int64(i1), 10)
 		r2 = strconv.FormatInt(int64(i2), 10)
