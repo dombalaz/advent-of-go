@@ -29,7 +29,7 @@ func main() {
 
 	var r1, r2 string
 
-	if sol, ok := solutions[year][day]; ok {
+	if sol, ok := solutions[puzzle{year, day}]; ok {
 		var err error
 		r1, err = sol.P1(s)
 		if err != nil {

@@ -9,8 +9,11 @@ type solution struct {
 	P1, P2 part
 }
 
-var solutions = map[int]map[int]solution{
-	2026: {
-		1: {y2026.Day01P1, y2026.Day01P2},
-	},
+type puzzle struct {
+	Year, Day int
+}
+
+var solutions = map[puzzle]solution{
+	{26, 1}: {y2026.Day01P1, y2026.Day01P2},
+	{26, 2}: {y2026.Day02P1, y2026.Day02P2},
 }
