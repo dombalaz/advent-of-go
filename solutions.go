@@ -1,6 +1,9 @@
 package main
 
-import "github.com/dombalaz/advent-of-go/y2026"
+import (
+	"github.com/dombalaz/advent-of-go/y2025"
+	"github.com/dombalaz/advent-of-go/y2026"
+)
 
 type part func(input string) (string, error)
 
@@ -14,6 +17,7 @@ type puzzle struct {
 }
 
 var solutions = map[puzzle]solution{
+	{25, 1}: {y2025.Day01P1, y2025.Day01P2},
 	{26, 1}: {y2026.Day01P1, y2026.Day01P2},
 	{26, 2}: {y2026.Day02P1, y2026.Day02P2},
 }

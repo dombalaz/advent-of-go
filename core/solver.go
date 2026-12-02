@@ -6,7 +6,6 @@ import (
 
 	"github.com/dombalaz/advent-of-go/y2016"
 	"github.com/dombalaz/advent-of-go/y2016/day10"
-	"github.com/dombalaz/advent-of-go/y2025/day01"
 )
 
 type Year int
@@ -42,8 +41,6 @@ func NewProblemSolver(year Year, day Day) ProblemSolver {
 		case Day10:
 			return &day10.Solver{}
 		}
-	case Year25:
-		return &day01.Solver{}
 	}
 	return nil
 }
@@ -51,8 +48,6 @@ func NewProblemSolver(year Year, day Day) ProblemSolver {
 const (
 	Year15 = 15
 	Year16 = 16
-	Year25 = 25
-	Year26 = 26
 )
 
 const (
