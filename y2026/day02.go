@@ -25,7 +25,6 @@ func Day02P1(input string) (string, error) {
 			steps += 6
 		}
 		current = next
-
 	}
 
 	return strconv.FormatInt(int64(steps), 10), nil

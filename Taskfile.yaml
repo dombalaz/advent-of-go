@@ -16,6 +16,9 @@ tasks:
   test:
     cmds:
       - go test ./...
+  lint:
+    cmds:
+      - golangci-lint run ./...
   test:coverage:
     deps: [createbuild]
     cmds:

@@ -1,0 +1,165 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+# Everything is opted in explicitly below, so a golangci-lint upgrade never
+# silently turns on new linters. Every known linter is listed either under
+# `enable` or `disable` with a short description.
+linters:
+  default: none
+
+  enable:
+    # ---- Core correctness (golangci-lint "standard" set) ----
+    - errcheck # unchecked errors
+    - govet # go vet: suspicious constructs
+    - ineffassign # assignments whose value is never used
+    - staticcheck # large set of bug, simplification and style checks
+    - unused # unused constants, variables, functions and types
+
+    # ---- Bugs ----
+    - asciicheck # non-ASCII identifiers
+    - bidichk # dangerous unicode bidi characters
+    - copyloopvar # redundant loop variable copies (Go 1.22+)
+    - durationcheck # two durations multiplied together
+    - errname # Err prefix for sentinel errors, Error suffix for error types
+    - errorlint # errors.Is/As and %w instead of ==, type assertions and %v
+    - exptostd # golang.org/x/exp helpers that now exist in std
+    - fatcontext # nested contexts in loops and closures
+    - gocheckcompilerdirectives # invalid //go: directives
+    - gocritic # diagnostics for bugs, performance and style
+    - makezero # append to slices declared with non-zero length
+    - nilerr # returns nil even though err != nil was checked
+    - nilnesserr # checks err != nil but returns a different nil error
+    - nilnil # returns nil value together with nil error
+    - predeclared # shadowing of predeclared identifiers (len, new, max...)
+    - reassign # reassigning package variables of other packages
+    - recvcheck # mixed value and pointer receivers on a type
+    - wastedassign # assignments that are overwritten before use
+
+    # ---- Style and simplification ----
+    - dupword # duplicated words in comments and strings ("the the")
+    - intrange # for loops that can use range over int
+    - mirror # wrong bytes/strings mirror usage (e.g. string(b) comparisons)
+    - misspell # misspelled English words
+    - modernize # suggests newer Go language and library features
+    - nakedret # naked returns in long functions
+    - nolintlint # malformed or unused //nolint directives
+    - perfsprint # fmt.Sprintf where strconv or concatenation is faster
+    - prealloc # slices that could be preallocated
+    - revive # fast, configurable golint replacement
+    - unconvert # unnecessary type conversions
+    - unparam # unused function parameters and always-same results
+    - usestdlibvars # std constants instead of literals (http.MethodGet...)
+    - whitespace # leading and trailing blank lines in blocks
+
+    # ---- Tests ----
+    - testifylint # correct usage of stretchr/testify
+    - thelper # test helpers must call t.Helper()
+    - usetesting # t.TempDir, t.Setenv etc. instead of os equivalents
+
+  disable:
+    # ---- Not relevant to this repo (no DB, HTTP, logging, protobuf, ...) ----
+    - arangolint # ArangoDB client best practices
+    - bodyclose # unclosed HTTP response bodies
+    - canonicalheader # canonical net/http header names
+    - clickhouselint # ClickHouse driver mistakes
+    - containedctx # context.Context stored in structs
+    - contextcheck # context not propagated to callees
+    - errchkjson # unsupported types passed to encoding/json
+    - ginkgolinter # ginkgo/gomega conventions
+    - loggercheck # key/value pairs of kitlog, klog, logr, slog, zap
+    - musttag # missing struct tags for (un)marshaled structs
+    - noctx # HTTP requests without context
+    - nosprintfhostport # Sprintf used to build host:port
+    - promlinter # Prometheus metric naming
+    - protogetter # direct proto field reads instead of getters
+    - rowserrcheck # sql.Rows.Err not checked
+    - sloglint # log/slog style consistency
+    - spancheck # OpenTelemetry/Census span mistakes
+    - sqlclosecheck # unclosed sql.Rows and sql.Stmt
+    - tagalign # alignment of struct tags
+    - tagliatelle # struct tag naming conventions
+    - unqueryvet # SELECT * in SQL
+    - zerologlint # zerolog events never dispatched
+    - gosmopolitan # i18n/l10n anti-patterns
+    - goheader # required file header pattern
+    - gomoddirectives # replace/retract/exclude in go.mod
+    - gomodguard_v2 # allow/block list for module dependencies
+    - depguard # allow/block list for package imports
+    - importas # enforced import aliases
+    - forbidigo # forbidden identifiers (configure before enabling)
+    - godoclint # godoc comment conventions
+    - testableexamples # examples without an expected output
+
+    # ---- Too noisy or too opinionated for puzzle code ----
+    - cyclop # cyclomatic complexity per function/package
+    - decorder # declaration order of types, consts, vars, funcs
+    - dogsled # too many blank identifiers in assignments
+    - dupl # duplicated code fragments (puzzle parts often look alike)
+    - embeddedstructfieldcheck # embedded fields first, blank line after
+    - err113 # no dynamic errors, only wrapped sentinel errors
+    - exhaustive # exhaustive switches over enums
+    - exhaustruct_v5 # every struct field must be initialized
+    - forcetypeassert # forced type assertions without ok
+    - funcorder # order of constructors and methods
+    - funlen # long functions
+    - gochecknoglobals # no global variables (the solutions table is global)
+    - gochecknoinits # no init functions
+    - gochecksumtype # exhaustive switches over sum types
+    - gocognit # cognitive complexity
+    - goconst # repeated strings that could be constants
+    - gocyclo # cyclomatic complexity
+    - godot # comments must end with a period
+    - godox # TODO/FIXME comments
+    - goprintffuncname # printf-like functions must end in f
+    - gosec # security checks (os.ReadFile of user path is the whole point)
+    - grouper # grouping of const/var/type/import declarations
+    - iface # interface pollution
+    - inamedparam # unnamed interface method parameters
+    - interfacebloat # interfaces with too many methods
+    - iotamixing # iota mixed with non-iota in const blocks
+    - ireturn # accept interfaces, return concrete types
+    - lll # long lines
+    - maintidx # maintainability index per function
+    - mnd # magic numbers (puzzle constants are everywhere)
+    - nestif # deeply nested ifs
+    - nlreturn # blank line before return and branch statements
+    - noinlineerr # forbids `if err := f(); err != nil`
+    - nonamedreturns # named return values
+    - paralleltest # missing t.Parallel() in tests
+    - testpackage # tests must live in a _test package
+    - tparallel # incorrect t.Parallel() usage
+    - varnamelen # variable name length vs. scope size
+    - wrapcheck # errors from other packages must be wrapped
+    - wsl_v5 # whitespace/blank line rules
+    - asasalint # []any passed as a single any to variadic ...any
+
+  settings:
+    revive:
+      rules:
+        - name: exported
+          disabled: true # solutions are an internal API, no doc comments needed
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+
+  exclusions:
+    presets:
+      - comments
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - unparam # test helpers often ignore parameters
+
+formatters:
+  enable:
+    - gofmt # standard gofmt formatting
+    - goimports # gofmt plus import grouping and cleanup
+  # Available but not enabled:
+  # - gci # configurable import ordering
+  # - gofumpt # stricter gofmt superset
+  # - golines # wraps long lines
+  # - swaggo # swaggo comment formatting
