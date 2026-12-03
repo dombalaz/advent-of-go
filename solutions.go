@@ -20,4 +20,5 @@ var solutions = map[puzzle]solution{
 	{25, 1}: {y2025.Day01P1, y2025.Day01P2},
 	{26, 1}: {y2026.Day01P1, y2026.Day01P2},
 	{26, 2}: {y2026.Day02P1, y2026.Day02P2},
+	{26, 3}: {y2026.Day03P1, y2026.Day03P2},
 }
